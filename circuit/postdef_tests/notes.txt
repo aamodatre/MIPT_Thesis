@@ -1,0 +1,17 @@
+# tests recommended with Raul
+
+# measurement tests
+# 1. preparation of the maximally entangled state with a pyramid structure (without the 4th gate)
+# 2. identifying ways to test the awkward measurement cases, and how they can be addressed. 
+# 2a. This involves, numerically identifying behavious of those stabilizer structures. 
+# 2b. Once the numerical behaviour is obtained, a more consistent theory can be tested. 
+# 2c. Perhaps, this can also involve testing Clifford group dynamics on a larger local Hilbert space. 
+
+# disentangling tests
+# if there exist stabilizers which satisfy the clipped gauge conditions independent of local stabilizers commutations
+# then there is a possibility that disentangling unitary 'game' can be played even if the stabil# string. 
+
+
+# local disentanglement
+# test the little snippet Raul sent for local disentanglement
+

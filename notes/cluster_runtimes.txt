@@ -1,0 +1,30 @@
+                       JobName            Timelimit              CPUTime   NNodes      NCPUS      State     MaxRSS 
+------------------------------ -------------------- -------------------- -------- ---------- ---------- ---------- 
+                  cliff_d2_EPT           1-04:00:00           6-16:08:00        1         12  COMPLETED            
+                         batch                                6-16:08:00        1         12  COMPLETED     54700K 
+                  cliff_d3_EPT           1-06:00:00          12-03:39:24        1         12  COMPLETED            
+                         batch                               12-03:39:24        1         12  COMPLETED     54408K 
+                   cliff_d2_MI           1-04:00:00          10-00:01:12        1         12  COMPLETED            
+                         batch                               10-00:01:12        1         12  COMPLETED     48244K 
+                   cliff_d3_MI           1-10:00:00          17-10:20:48        1         16    RUNNING            
+                         batch                               17-10:20:48        1         16    RUNNING            
+                 cliff_d23_SLP           1-12:00:00           5-18:47:40        1         20  COMPLETED            
+                         batch                                5-18:47:40        1         20  COMPLETED     43800K
+                         
+                       JobName            Timelimit              CPUTime   NNodes      NCPUS      State     MaxRSS 
+------------------------------ -------------------- -------------------- -------- ---------- ---------- ---------- 
+                   cliff_d3_MI           1-10:00:00          19-04:39:28        1         16     FAILED            
+                         batch                               19-04:39:28        1         16     FAILED     48356K 
+                  cliff_d3_EPT             14:00:00           9-08:04:48        1         16    TIMEOUT            
+                         batch                                9-08:05:04        1         16  CANCELLED     56588K 
+
+                       JobName    Elapsed      State     MaxRSS 
+------------------------------ ---------- ---------- ---------- 
+                   cliff_d2_v2   10:57:16  COMPLETED            
+                         batch   10:57:16  COMPLETED    128720K 
+                   cliff_d3_v2   12:31:00  COMPLETED            
+                         batch   12:31:00  COMPLETED    129456K 
+                   cliff_d5_v2   11:42:45  COMPLETED            
+                         batch   11:42:45  COMPLETED    126844K 
+                   cliff_d7_v2   12:12:05  COMPLETED            
+                         batch   12:12:05  COMPLETED    311812K 

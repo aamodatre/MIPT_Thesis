@@ -1,0 +1,84 @@
+# python library imports
+import numpy as np
+import matplotlib.pyplot as plt
+import os
+
+# local imports
+from setup import *
+
+if __name__ == "__main__":
+
+    # circuit specifications
+
+    transition = 0
+    dynamics = 1
+
+    cliff2 = np.load("../scratch/cliff2.npy")
+    headsize = 16
+    fontsize = 14
+    
+    if dynamics:
+        mmtprobs = np.array([0, .03, .06, .09, .15, .20])
+        Nqubits = 512                
+        Ncirc = 6     # ensemble size
+        T = 350
+        
+        assert Nqubits%2 == 0
+
+        # plotting specifications
+        fig, ax = plt.subplots(1,1, tight_layout = True, figsize = (12,8))
+
+        for mmtprob in mmtprobs:
+            cc = LCF(Nqubits, Ncirc, T, cliff2, mmtprob)
+            ax.plot(range(cc.T+1), cc.renyi_avg, label = f"p = {mmtprob}")
+        
+        ax.legend(fontsize = fontsize)
+        ax.set_xlabel("t", fontsize = headsize)
+        ax.set_ylabel("$S_A\;(p; |A| = L/2)$", fontsize = headsize)
+        ax.set_title(f"L = {Nqubits}, T = {T}, # = {Ncirc}", fontsize = headsize)
+        ax.tick_params(axis='x', labelsize=headsize)
+        ax.tick_params(axis='y', labelsize=headsize)
+        # plt.savefig(f"cliff2_varyP_{Nqubits}_{Ncirc}_{T}.png")
+        plt.show()
+
+    if transition:
+        datafile = "avg_renyi_T2000.npy"
+        Ps = np.array([0, 0.04, 0.08, 0.12, 0.16, 0.18, 0.22, 0.30])
+        Ls = np.array([4, 8, 16, 32, 64, 128, 256, 512])
+        T = 2000
+        Ncirc = 10
+
+        if not datafile in os.listdir(os.getcwd()+"/LCF_replica_data/"):
+
+            avg_renyi = np.zeros((Ps.shape[0], Ls.shape[0]), dtype = np.float64)      # thermal phases
+            std_renyi = np.zeros((Ps.shape[0], Ls.shape[0]), dtype = np.float64)      # thermal phases
+            
+            for nprob, p in enumerate(Ps):
+                for nL, L in enumerate(Ls):
+                    cc = LCF(L, Ncirc, T, cliff2, p)
+                    avg_renyi[nprob, nL] = np.average(cc.renyi_avg[400:]) 
+                    std_renyi[nprob, nL] = np.std(cc.renyi_avg[400:])
+            np.save(f"avg_renyi_T{T}", avg_renyi)
+            np.save(f"std_renyi_T{T}", std_renyi)
+
+        else:
+            avg_renyi = np.load(os.getcwd()+"/LCF_replica_data/"+ datafile)
+            fig, ax = plt.subplots(1,1, tight_layout = True, figsize = (12,8))
+
+            for avr in range(avg_renyi.shape[0]):
+                ax.plot(Ls, avg_renyi[avr], label = f"p = {Ps[avr]}")    
+                ax.scatter(Ls, avg_renyi[avr])    
+            
+            ax.set_xscale("log")
+            ax.set_yscale("log")
+            ax.legend(fontsize = fontsize)
+            ax.set_xlabel("L", fontsize = headsize)
+            ax.set_ylabel("$S_A\;(p; |A| = L/2)$", fontsize = headsize)
+            # ax.set_title(f"L = {Nqubits}, T = {T}, # = {Ncirc}", fontsize = headsize)
+            ax.set_title(f"EPT", fontsize = headsize)
+            ax.set_xticks(Ls, Ls)
+            ax.set_yticks([1,5,10,50,100], [1,5,10,50,100])
+            ax.tick_params(axis='x', labelsize=headsize)
+            ax.tick_params(axis='y', labelsize=headsize)
+            plt.savefig(f"./LCF_replica_figs/cliff2_LCF_EPT.png")
+            plt.show()
