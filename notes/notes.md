@@ -93,6 +93,3 @@
 (512, 10, 2000, 0.3), 791.98
 ---
 
-### TODO
-
-1. Consider parallelizing with multiprocessing. 

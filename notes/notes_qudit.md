@@ -61,9 +61,7 @@ Goal:
 
 ### TODO
 
-1. Consider parallelizing with multiprocessing 
-
-2. Jobs to run
+1. Jobs to run
     - For (2,2) ad (3,2) rerun:
         a. EG
         b. EPT                          Running 
@@ -74,7 +72,7 @@ Goal:
         f. critical point log scaling       Ask Raul
         g. v_E & B plots
 
-3. Task:
+2. Task:
     2. Find functions which can easily use Jax/Jit
     3. Use Jax on those functions
     4. Good parallelization - again
@@ -82,8 +80,3 @@ Goal:
     -   Mutual info sims are slightly slower => start steady sims from these steady states
     -   entropy profile takes super long
     -           how can this be reduced
-
-
-    1. TODO. If the next output is also around 11 hours, then save the state at the end of the entropy runs. 
-
-    2. TODO. setup iterator based simulation to check unitary probabilities 
